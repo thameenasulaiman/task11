@@ -1,6 +1,5 @@
 const Recipe = require("../models/Recipe");
 
-// Create a recipe
 const createRecipe = async (req, res) => {
   try {
     const recipe = new Recipe(req.body);
@@ -11,7 +10,6 @@ const createRecipe = async (req, res) => {
   }
 };
 
-// Get all recipes
 const getAllRecipes = async (req, res) => {
   try {
     const recipes = await Recipe.find();
@@ -21,7 +19,6 @@ const getAllRecipes = async (req, res) => {
   }
 };
 
-// Get a recipe by ID
 const getRecipeById = async (req, res) => {
   try {
     const recipe = await Recipe.findById(req.params.id);
@@ -32,7 +29,6 @@ const getRecipeById = async (req, res) => {
   }
 };
 
-// Update a recipe
 const updateRecipe = async (req, res) => {
   try {
     const recipe = await Recipe.findByIdAndUpdate(req.params.id, req.body, { new: true });
@@ -43,7 +39,6 @@ const updateRecipe = async (req, res) => {
   }
 };
 
-// Delete a recipe
 const deleteRecipe = async (req, res) => {
   try {
     const recipe = await Recipe.findByIdAndDelete(req.params.id);
